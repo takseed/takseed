@@ -1,16 +1,28 @@
 ## Hi there 👋
 
-<!--
-**takseed/takseed** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+公開データを使って、くらしに役立つ小さなサービスを作っています。
 
-Here are some ideas to get you started:
+### 🛒 ていてん — くらしの値段を、定点観測。
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+**https://teiten-9im.pages.dev**
+
+野菜・食品・日用品・光熱費など、身近なモノの値段の移り変わりを、公的な統計データから毎週まとめて表示するサイトです。
+
+- **前週比・前年比・例年** の3つの物差しで、「今の値段は高いのか安いのか」がひと目でわかる
+- 同じ品目を **小売価格・家計の平均購入価格・卸売価格** の3つの統計で見比べられる
+- 約130品目、長いものは2000年からの推移をグラフで確認できる
+
+**データの出典**
+
+| データ | 提供元 |
+|---|---|
+| 野菜の小売価格（週次・全国） | 農林水産省 |
+| 小売物価統計調査（月次・東京都区部） | 総務省統計局（e-Stat API） |
+| 家計調査の平均購入価格（月次・全国） | 総務省統計局（e-Stat API） |
+| 市場取引情報（卸売価格・週次） | 東京都中央卸売市場（東京都オープンデータ／CC BY 4.0） |
+
+**しくみ**
+
+- データ取得・集計：Python（e-Stat API、CSV/Excel の取り込み、季節ごとの例年の範囲を計算）
+- サイト：Astro による静的サイト、グラフは SVG で自作
+- 自動化：GitHub Actions で毎週データを取得し、変化があればコミット → Cloudflare Pages が自動で公開
